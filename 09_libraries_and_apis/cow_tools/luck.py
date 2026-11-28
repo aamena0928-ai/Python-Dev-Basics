@@ -38,15 +38,12 @@ def roll_dice(sides=6):
 
 
 # -----------------------------------------------------------------------------
-# TODO 2: pick_fortune()  ->  random.choice()
+# pick_fortune()  ->  random.choice()
 # -----------------------------------------------------------------------------
-# Return one random fortune from the FORTUNES list above.
-#
-# One example (different data):
-#     colours = ["red", "green", "blue"]
-#     return random.choice(colours)
 def pick_fortune():
-    pass
+    """Return one random fortune from the FORTUNES list."""
+    # random.choice() picks one item from a list, so each call can differ.
+    return random.choice(FORTUNES)
 
 
 # -----------------------------------------------------------------------------

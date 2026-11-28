@@ -47,24 +47,22 @@ def pick_fortune():
 
 
 # -----------------------------------------------------------------------------
-# TODO 3: make_teams(names)  ->  random.shuffle() and slicing
+# make_teams(names)  ->  random.shuffle() and slicing
 # -----------------------------------------------------------------------------
-# Split a list of names into two random teams and return them as a tuple:
-# (team_a, team_b). e.g. ["Ali", "Sam", "Mia", "Zoe"] -> (["Mia", "Ali"], ["Zoe", "Sam"])
-#   1. Make a .copy() of names. random.shuffle() changes a list in place
-#      (a side effect), and you don't want to change the caller's list.
-#   2. random.shuffle() the copy. It returns None, so don't write
-#      shuffled = random.shuffle(...).
-#   3. half = len(shuffled) // 2      (// divides and drops the decimal: 5 // 2 is 2)
-#   4. Return shuffled[:half] and shuffled[half:]
-#      ([:half] is "from the start up to half", [half:] is "from half to the end")
-#
-# One example (different data):
-#     cards = ["A", "K", "Q", "J"]
-#     random.shuffle(cards)
-#     return cards[:1], cards[1:]       # (['Q'], ['A', 'J', 'K'])
 def make_teams(names):
-    pass
+    """Split names into two random teams and return them as a tuple.
+
+    Example: ["Ali", "Sam", "Mia", "Zoe"] -> (["Mia", "Ali"], ["Zoe", "Sam"])
+    With an odd number of names, the second team gets the extra person.
+    """
+    # shuffle() changes a list in place (a side effect), so shuffle a copy
+    # and leave the caller's list unchanged. It returns None, not the list.
+    shuffled = names.copy()
+    random.shuffle(shuffled)
+    half = len(shuffled) // 2
+
+    # [:half] is "start up to half", [half:] is "half to the end".
+    return shuffled[:half], shuffled[half:]
 
 
 # This only runs with `python -m cow_tools.luck`, not when another file

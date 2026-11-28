@@ -7,9 +7,10 @@ Topics covered:
     - raise ValueError (review from 08_exceptions_and_raise)
     - list .copy() and slicing: names[:2], names[2:]
     - if __name__ == "__main__": test a module by running it directly
+    - type hints: def roll_dice(sides: int = 6) -> int
 
 Try it on its own (from the 09_libraries_and_apis folder):
-    python -m cow_tools.luck
+    uv run python -m cow_tools.luck
 """
 
 import random
@@ -25,7 +26,7 @@ FORTUNES = [
 # -----------------------------------------------------------------------------
 # roll_dice(sides=6)  ->  random.randint() and raise
 # -----------------------------------------------------------------------------
-def roll_dice(sides=6):
+def roll_dice(sides: int = 6) -> int:
     """Return a random roll from 1 to sides (a normal 6-sided die by default).
 
     Raises ValueError if sides is less than 2.
@@ -40,7 +41,7 @@ def roll_dice(sides=6):
 # -----------------------------------------------------------------------------
 # pick_fortune()  ->  random.choice()
 # -----------------------------------------------------------------------------
-def pick_fortune():
+def pick_fortune() -> str:
     """Return one random fortune from the FORTUNES list."""
     # random.choice() picks one item from a list, so each call can differ.
     return random.choice(FORTUNES)
@@ -49,7 +50,7 @@ def pick_fortune():
 # -----------------------------------------------------------------------------
 # make_teams(names)  ->  random.shuffle() and slicing
 # -----------------------------------------------------------------------------
-def make_teams(names):
+def make_teams(names: list[str]) -> tuple[list[str], list[str]]:
     """Split names into two random teams and return them as a tuple.
 
     Example: ["Ali", "Sam", "Mia", "Zoe"] -> (["Mia", "Ali"], ["Zoe", "Sam"])

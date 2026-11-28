@@ -23,17 +23,18 @@ FORTUNES = [
 
 
 # -----------------------------------------------------------------------------
-# TODO 1: roll_dice(sides=6)  ->  random.randint() and raise
+# roll_dice(sides=6)  ->  random.randint() and raise
 # -----------------------------------------------------------------------------
-# If sides is less than 2, raise a ValueError with the message
-# "A die needs at least 2 sides."
-# Otherwise return a random whole number from 1 to sides.
-# random.randint(a, b) includes BOTH a and b.
-#
-# One example (different data):
-#     return random.randint(1, 100)    # a random percentage, 1 to 100
 def roll_dice(sides=6):
-    pass
+    """Return a random roll from 1 to sides (a normal 6-sided die by default).
+
+    Raises ValueError if sides is less than 2.
+    """
+    # Check the input first, so a bad value stops the function before any work.
+    if sides < 2:
+        raise ValueError("A die needs at least 2 sides.")
+    # randint(a, b) includes BOTH ends, so this can return 1 or sides.
+    return random.randint(1, sides)
 
 
 # -----------------------------------------------------------------------------

@@ -13,8 +13,8 @@ Topics covered:
 Files:
     libraries_and_apis.py   this file: the command loop
     cow_tools/__init__.py   makes cow_tools a package
-    cow_tools/luck.py       dice, fortunes and teams (TODOs 1-3)
-    cow_tools/jokes.py      jokes from an API (TODO 4)
+    cow_tools/luck.py       dice, fortunes and teams
+    cow_tools/jokes.py      jokes from an API
 
 Commands:
     roll     roll a die with any number of sides
@@ -48,32 +48,29 @@ because they're random):
     Command: quit
     Goodbye!
 
-How to work through it:
-    0. Set up a virtual environment and install the packages (README.md).
-    1. Solve TODOs 1-3 in cow_tools/luck.py and test with: python -m cow_tools.luck
-    2. Solve TODO 4 in cow_tools/jokes.py and test with: python -m cow_tools.jokes
-    3. Solve TODOs 5-7 below, then run: python libraries_and_apis.py
-    Run the commands from inside the 09_libraries_and_apis folder.
+How to run it (from inside the 09_libraries_and_apis folder):
+    1. Set up a virtual environment and install the packages (README.md).
+    2. uv run python libraries_and_apis.py
 """
 
 # -----------------------------------------------------------------------------
-# TODO 5: imports  ->  three kinds of import
+# imports  ->  three kinds of import (grouped the PEP 8 way)
 # -----------------------------------------------------------------------------
-# Imports go at the top of a file. Add these five:
-#   - random and cowsay and requests, with plain `import ...`
-#   - the luck module from your cow_tools package:   from cow_tools import luck
-#   - only get_joke from cow_tools.jokes:            from cow_tools.jokes import get_joke
-#
-# `import luck` style: you write luck.roll_dice()  (it's clear where it comes from)
-# `from ... import get_joke` style: you write get_joke()  (shorter)
-#
-# One example (different data):
-#     import math
-#     from datetime import date
-#     from my_tools import helpers
+# Standard library: comes with Python.
+import random
+
+# Third-party: installed from PyPI (see requirements.txt).
+import cowsay
+import requests
+
+# Our own package. `import luck` keeps calls clear (luck.roll_dice()),
+# `from ... import get_joke` is shorter when we only need one function.
+from cow_tools import luck
+from cow_tools.jokes import get_joke
 
 
-def main():
+def main() -> None:
+    """Run the Cow Party command loop until the user types quit."""
     print("Commands: roll, fortune, teams, joke, quit")
 
     while True:
@@ -95,14 +92,11 @@ def main():
                 print(f"You rolled a {result}.")
 
         elif command == "fortune":
-            # TODO 6: pick a random character and let it say a fortune.
-            #   1. character = random.choice(cowsay.char_names)
-            #      (cowsay.char_names is a list like ["beavis", "cheese", "cow", ...])
-            #   2. print(cowsay.get_output_string(character, luck.pick_fortune()))
-            #
-            # One example (different data):
-            #     print(cowsay.get_output_string("tux", "Hello from a penguin!"))
-            pass
+            # fortune  ->  random.choice() on a third-party list
+            # cowsay.char_names lists every character, so a new cowsay
+            # version with more characters works without changing this code.
+            character = random.choice(cowsay.char_names)
+            print(cowsay.get_output_string(character, luck.pick_fortune()))
 
         elif command == "teams":
             # .split(",") turns "ali, sam ,mia" into ["ali", " sam ", "mia"],
@@ -117,24 +111,16 @@ def main():
             print("Team B: " + ", ".join(team_b))
 
         elif command == "joke":
-            # TODO 7: get a joke and let the cow say it.
-            #   try:    joke = get_joke()
-            #   except requests.RequestException:
-            #           print("Couldn't reach the joke API. Check your internet connection.")
-            #   else:   cowsay.cow(joke)
-            #
-            # requests.RequestException catches every requests error: no internet,
-            # a timeout, or the API answering with an error (raise_for_status).
-            # Test it: turn off your Wi-Fi and type "joke".
-            #
-            # One example (different data):
-            #     try:
-            #         weather = get_weather()
-            #     except requests.RequestException:
-            #         print("Weather service is down.")
-            #     else:
-            #         print(weather)
-            pass
+            # joke  ->  try / except / else around an API call
+            # requests.RequestException catches every requests error (no
+            # internet, a timeout, or an API error from raise_for_status),
+            # so a network problem shows a message instead of crashing.
+            try:
+                joke = get_joke()
+            except requests.RequestException:
+                print("Couldn't reach the joke API. Check your internet connection.")
+            else:
+                cowsay.cow(joke)
 
         elif command == "quit":
             print("Goodbye!")

@@ -12,4 +12,5 @@ venv/
 # Test and tool caches
 .pytest_cache/
 
-README.md
+# Root README stays local for now (subfolder READMEs are tracked)
+/README.md

@@ -1,0 +1,36 @@
+# CI (Continuous Integration): GitHub runs these checks on every pull request.
+# If a check fails, the PR shows a red X and (with branch protection) can't be merged.
+name: CI
+
+on:
+  pull_request:        # every PR into any branch
+  push:
+    branches: [main]   # and after each merge into main
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest   # a fresh Linux machine, so "it works on my laptop" isn't enough
+    defaults:
+      run:
+        working-directory: 10_unit_tests   # only exercise 10 has tests for now
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint with ruff
+        run: ruff check .
+
+      - name: Check formatting with ruff
+        run: ruff format --check .
+
+      - name: Run tests with pytest
+        run: pytest tests -v

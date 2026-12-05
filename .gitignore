@@ -14,3 +14,7 @@ venv/
 
 # Root README stays local for now (subfolder READMEs are tracked)
 /README.md
+
+# Personal tutor setup and study log stay local
+/CLAUDE.md
+/learning-log.md

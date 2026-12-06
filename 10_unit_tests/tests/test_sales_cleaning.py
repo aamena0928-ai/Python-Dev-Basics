@@ -93,7 +93,8 @@ def test_parse_price_invalid():
 # One example (different data):
 #     assert max([3, 9, 4]) == 9
 def test_total_sales():
-    pass
+    assert total_sales([5.67, 4.67, 1.23]) == 11.57
+    assert total_sales([]) == 0
 
 
 # -----------------------------------------------------------------------------
@@ -104,7 +105,9 @@ def test_total_sales():
 # One example (different data):
 #     assert round(10 / 3, 2) == 3.33
 def test_apply_discount():
-    pass
+    assert apply_discount(100, 20) == 80.00
+    assert apply_discount(50, 0) == 50.00
+    assert apply_discount(50, 100) == 0.00
 
 
 # -----------------------------------------------------------------------------

@@ -62,6 +62,6 @@ def apply_discount(price: float, percent: float) -> float:
     Example: apply_discount(100, 20) -> 80.0
     Raises ValueError if percent is not between 0 and 100.
     """
-    if percent > 100:
+    if percent < 0 or percent > 100:
         raise ValueError("percent must be between 0 and 100.")
     return round(price * (1 - percent / 100), 2)

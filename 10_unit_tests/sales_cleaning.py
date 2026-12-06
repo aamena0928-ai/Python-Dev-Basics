@@ -5,21 +5,14 @@ At a company, raw data is messy: names typed with extra spaces, prices like
 "$1,200.50" stored as text, discounts entered wrongly. A data team cleans it
 with small functions like these, and writes TESTS to prove they work.
 
-This file is the "code under test". It was written by a teammate, and the
-tests live in tests/test_sales_cleaning.py. One of these functions has a
-bug. Your tests should find it (TODO 6), and then you fix it (TODO 7).
+The tests are in tests/test_sales_cleaning.py. They found a bug in
+apply_discount: negative percents were accepted, which raised the price
+instead of lowering it. It now raises a ValueError for any percent
+outside 0-100.
 
-New in this exercise: type hints
-    def clean_name(name: str) -> str:
-                         ^^^     ^^^
-                         |       the function returns a str
-                         name should be a str
-
-Type hints say what type each parameter should be and what the function
-returns. Python doesn't enforce them (the code still runs if you pass the
-wrong type), but they make code easier to read, and tools like VS Code use
-them to warn you about mistakes. Most company codebases use them.
-    list[float] means "a list of floats", e.g. [10.5, 4.25]
+The functions use type hints, e.g. def clean_name(name: str) -> str:
+"name should be a str, and the function returns a str". Python doesn't
+enforce them, so functions that must reject bad input check it themselves.
 """
 
 

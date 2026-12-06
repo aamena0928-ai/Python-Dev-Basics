@@ -12,7 +12,7 @@ This is how data teams work: code that cleans data feeds reports and dashboards,
 ├── requirements.txt           ← pytest and ruff (pinned versions)
 └── tests/                     ← tests live in their own folder
     ├── __init__.py            ← makes tests/ a package
-    └── test_sales_cleaning.py ← my tests (TODOs 1–6, bonus 8)
+    └── test_sales_cleaning.py ← my tests (8 tests)
 ```
 
 Tests are kept **separate** from the code, in a `tests/` folder with **one test file per module** (`sales_cleaning.py` → `test_sales_cleaning.py`). Each test is a small function that checks **one behaviour**, with no tests inside tests. (CS50 calls the folder `test/`; `tests/` is the more common name in company codebases. pytest finds either.)
@@ -84,10 +84,10 @@ Based on the official [pytest Getting Started guide](https://docs.pytest.org/en/
 | Topic in the guide | Where |
 |---|---|
 | Install pytest into a virtual environment | Setup (above) |
-| Your first test, with plain `assert` | Worked example in the test file |
+| Your first test, with plain `assert` | `test_clean_name` |
 | Run multiple tests | Run the tests (above) |
-| `pytest.raises` to check an error is raised | TODOs 1, 3 and 6 |
-| `pytest.approx` to compare floats | Bonus TODO 8 |
+| `pytest.raises` to check an error is raised | `test_clean_name_not_text`, `test_parse_price_invalid`, `test_apply_discount_invalid_percent` |
+| `pytest.approx` to compare floats | `test_float_prices` |
 | `tmp_path`, a temporary folder for tests | Later: a CSV file exercise |
 | Grouping tests in a `class Test...` | Later |
 | `pytest --fixtures` | Later, with fixtures |
@@ -96,7 +96,7 @@ Based on the official [pytest Getting Started guide](https://docs.pytest.org/en/
 
 This is the process a data team uses for every change. Practise it step by step.
 
-1. **Issue first.** On GitHub, open an Issue such as "Add unit tests exercise", with what and why, acceptance criteria (e.g. "all 7 TODOs done, pytest and ruff pass in CI") and the `enhancement` label. Note its number (`#n`).
+1. **Issue first.** On GitHub, open an Issue such as "Add unit tests exercise", with what and why, acceptance criteria (e.g. "tests cover normal, bad and edge-case input; pytest and ruff pass in CI") and the `enhancement` label. Note its number (`#n`).
 2. **Branch from an up-to-date main**, named `type/short-description`:
    ```bash
    git switch main
@@ -107,9 +107,9 @@ This is the process a data team uses for every change. Practise it step by step.
    - the starter exercise (code, README, requirements, empty tests)
    - the CI workflow (`.github/workflows/ci.yml`)
    - the PR template (`.github/pull_request_template.md`)
-   - one commit for each of TODOs 1–6 (new tests)
-   - TODO 7 (the bug fix in `sales_cleaning.py`)
-   - bonus TODO 8 (`pytest.approx`)
+   - small `test:` commits for the new tests
+   - a `fix:` commit for the bug the tests found in `sales_cleaning.py`
+   - a `docs:` commit to tidy comments before review
 
    Before each commit, review your changes and stage files by name:
    ```bash
@@ -119,7 +119,7 @@ This is the process a data team uses for every change. Practise it step by step.
    ```
 4. **Push and open a Pull Request.** Run `git push -u origin feat/unit-tests-exercise`. The PR description fills in from the template (Summary, Changes, How I tested it, `Closes #n`).
 5. **CI (Continuous Integration).** GitHub Actions runs `.github/workflows/ci.yml` on the PR: `ruff check`, `ruff format --check` and `pytest`. A green ✓ means it passes. A red ✗ means click **Details** and read the log, just like pytest output.
-   - While TODOs are still unfinished, CI fails with ruff `F401` ("imported but unused"), because the test file imports functions it doesn't use yet. After TODO 6 it fails on the bug, until TODO 7 fixes it. That's CI doing its job.
+   - While tests were still being written, CI failed with ruff `F401` ("imported but unused"), because the test file imported functions it didn't use yet. Then the new test for invalid percents failed on the bug until the fix landed. That's CI doing its job.
 6. **Branch protection.** Go to Settings → Rules → Rulesets → New branch ruleset, target the default branch (`main`), and turn on: **Require a pull request before merging**, **Require status checks to pass** (choose `lint-and-test`; it appears after CI has run once), and **Block force pushes**. From now on `main` only changes through a reviewed PR with green checks.
 7. **Review** your own PR in the **Files changed** tab, as a teammate would (at work: 1–2 approvals).
 8. **Squash and merge**, delete the branch on GitHub, then sync locally:

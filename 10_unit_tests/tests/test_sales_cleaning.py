@@ -48,7 +48,8 @@ def test_clean_name():
 #     with pytest.raises(TypeError):
 #         len(42)
 def test_clean_name_not_text():
-    pass
+    with pytest.raises(TypeError):
+        clean_name(42)
 
 
 # -----------------------------------------------------------------------------
@@ -60,7 +61,9 @@ def test_clean_name_not_text():
 # One example (different data):
 #     assert int(" 7 ") == 7
 def test_parse_price():
-    pass
+    assert parse_price("$20,000.50") == 20000.50
+    assert parse_price("7000.67") == 7000.67
+    assert parse_price(" 7.67 ") == 7.67
 
 
 # -----------------------------------------------------------------------------
@@ -74,7 +77,10 @@ def test_parse_price():
 #     with pytest.raises(ValueError):
 #         int("ten")
 def test_parse_price_invalid():
-    pass
+    with pytest.raises(ValueError):
+        parse_price("   ")
+    with pytest.raises(ValueError):
+        parse_price("ten")
 
 
 # -----------------------------------------------------------------------------

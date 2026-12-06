@@ -1,0 +1,47 @@
+# CI (Continuous Integration): GitHub runs these checks on every pull request.
+# If a check fails, the PR shows a red X and (with branch protection) can't be merged.
+# YAML rules: "key: value", indentation = "belongs inside" (spaces only, no tabs),
+# "-" = one item in a list, "#" = comment.
+name: CI   # display name in the Actions tab
+
+on:                    # WHEN it runs (the trigger)
+  pull_request:        # every PR into any branch (opened, or new commits pushed to it)
+  push:
+    branches: [main]   # and after each merge into main
+  # Not triggered: pushing a branch that has no open PR.
+
+jobs:
+  # The job ID below is the check name the protect-main ruleset requires.
+  # Renaming it means the ruleset waits for a check that never comes: update both.
+  lint-and-test:
+    runs-on: ubuntu-latest   # a fresh Linux machine, so "it works on my laptop" isn't enough
+    defaults:
+      run:
+        working-directory: 10_unit_tests   # only exercise 10 has tests for now: update for new exercises
+
+    # Two kinds of step:
+    #   uses: a ready-made, reusable "action" someone published (owner/name@version),
+    #         like calling a library function. Pin the @version so updates can't
+    #         suddenly change CI (same idea as pinning versions in requirements.txt).
+    #   run:  a shell command I write myself, same as typing it in the terminal.
+    # Steps run in order. The first failure stops the job and turns it red.
+    steps:
+      - name: Get the code   # checkout downloads the repo code onto the fresh machine
+        uses: actions/checkout@v5
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:                       # settings passed into the action, like function arguments
+          python-version: "3.14"    # quoted, or YAML reads 3.10 as the number 3.1
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt   # only what's listed here gets installed
+
+      - name: Lint with ruff
+        run: ruff check .   # reads code for mistakes, e.g. F401 unused import, F821 undefined name
+
+      - name: Check formatting with ruff
+        run: ruff format --check .   # --check = report only; fix locally with: ruff format .
+
+      - name: Run tests with pytest
+        run: pytest tests -v   # last: fast checks first; -v = one line per test in the log

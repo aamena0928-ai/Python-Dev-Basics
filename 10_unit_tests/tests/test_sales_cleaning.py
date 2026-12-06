@@ -157,4 +157,5 @@ def test_apply_discount_invalid_percent():
 # One example (different data):
 #     assert 1.1 * 3 == pytest.approx(3.3)
 def test_float_prices():
-    pass
+    assert 0.1 + 0.2 == pytest.approx(0.3)
+    assert total_sales([0.1, 0.2]) == 0.3

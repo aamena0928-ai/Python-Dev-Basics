@@ -123,7 +123,10 @@ def test_apply_discount():
 #     with pytest.raises(ValueError):
 #         float("not a number")
 def test_apply_discount_invalid_percent():
-    pass
+    with pytest.raises(ValueError):
+        apply_discount(50, 150)
+    with pytest.raises(ValueError):
+        apply_discount(50, -1)
 
 
 # -----------------------------------------------------------------------------

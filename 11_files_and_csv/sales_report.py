@@ -16,6 +16,34 @@ def read_sales(path):
         return list(reader)
 
 
+# --- Transform -------------------------------------------------------------
+def clean_sales(rows):
+    """Clean the rows: tidy text, convert numbers, and skip rows whose numbers are invalid.
+
+    Returns (clean_rows, skipped): the good rows and how many rows were skipped.
+    """
+    clean_rows = []
+    skipped = 0
+    for row in rows:
+        # " south " -> "South", "EAST" -> "East": same spelling, so GROUP BY region works.
+        row["region"] = row["region"].strip().title()
+        row["product"] = row["product"].strip().title()
+        # Numbers arrive as str. Fix what is certain (commas); skip what would need a guess.
+        try:
+            row["quantity"] = int(row["quantity"])
+            # "1,200.00" -> "1200.00": float() doesn't accept thousands separators.
+            row["unit_price"] = float(row["unit_price"].replace(",", ""))
+        except ValueError:
+            # Can't know the true value (e.g. "abc" or empty), so skip the row instead of guessing,
+            # and count it so the report can say how many rows were left out.
+            skipped += 1
+            continue  # jump to the next row: a skipped row is never appended
+        clean_rows.append(row)
+    return clean_rows, skipped
+
+
+# --- Run -------------------------------------------------------------------
 # Run from inside 11_files_and_csv/: the path is relative to the terminal's folder.
 rows = read_sales("data/sales.csv")
-print(len(rows))  # 10: data rows only
+clean_rows, skipped = clean_sales(rows)  # unpack the two values clean_sales() returns
+print(len(clean_rows), "rows kept,", skipped, "skipped")

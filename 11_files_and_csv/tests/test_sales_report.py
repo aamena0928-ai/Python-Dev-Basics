@@ -15,7 +15,9 @@ Run all the tests (from the 11_files_and_csv folder):
     pytest tests -v
 """
 
-from sales_report import clean_sales
+import pytest
+
+from sales_report import clean_sales, summarize_sales
 
 
 def test_clean_sales_tidies_text():
@@ -58,3 +60,22 @@ def test_clean_sales_skips_invalid_rows():
     assert skipped == 2
     # Invariant: every row read is either kept or skipped, so none is lost silently.
     assert len(rows) == len(clean_rows) + skipped
+
+
+def test_summarize_sales_totals_per_region():
+    # Arrange: rows already cleaned (numbers, not str), as clean_sales() returns them.
+    # 0.10 + 0.20 is the classic float trap: Python gives 0.30000000000000004.
+    clean_rows = [
+        {"region": "North", "product": "Pen", "quantity": 1, "unit_price": 0.10},
+        {"region": "North", "product": "Pen", "quantity": 1, "unit_price": 0.20},
+        {"region": "South", "product": "Pen", "quantity": 2, "unit_price": 1.50},
+    ]
+
+    # Act
+    totals = summarize_sales(clean_rows)
+
+    # Assert: North = 1 x 0.10 + 1 x 0.20 = 0.30; South = 2 x 1.50 = 3.00.
+    # pytest.approx = equal within a tiny tolerance. Plain == fails on North
+    # (0.30000000000000004 != 0.3). Used on every money total for consistency.
+    assert totals["North"] == pytest.approx(0.3)
+    assert totals["South"] == pytest.approx(3.0)

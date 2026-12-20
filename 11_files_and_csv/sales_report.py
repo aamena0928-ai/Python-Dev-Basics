@@ -95,11 +95,16 @@ def write_report(path, totals, rows_read, rows_kept, skipped):
 
 # --- Run -------------------------------------------------------------------
 # Run from inside 11_files_and_csv/: the paths are relative to the terminal's folder.
-rows = read_sales("data/sales.csv")
-clean_rows, skipped = clean_sales(rows)  # unpack the two values clean_sales() returns
-totals = summarize_sales(clean_rows)
-write_summary("output/summary.csv", totals)
-write_report("output/report.txt", totals, len(rows), len(clean_rows), skipped)
-print(
-    f"{len(clean_rows)} rows kept, {skipped} skipped. Wrote summary.csv and report.txt"
-)
+# Main guard: __name__ is "__main__" only when this file is run directly
+# (python sales_report.py). When a test imports it, __name__ is "sales_report", so this
+# block is skipped: no files read or written, nothing printed (no import side effects).
+if __name__ == "__main__":
+    rows = read_sales("data/sales.csv")
+    # Unpack the two values clean_sales() returns.
+    clean_rows, skipped = clean_sales(rows)
+    totals = summarize_sales(clean_rows)
+    write_summary("output/summary.csv", totals)
+    write_report("output/report.txt", totals, len(rows), len(clean_rows), skipped)
+    print(
+        f"{len(clean_rows)} rows kept, {skipped} skipped. Wrote summary.csv and report.txt"
+    )

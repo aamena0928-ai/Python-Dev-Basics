@@ -1,0 +1,11 @@
+order_id,order_date,region,product,quantity,unit_price
+1001,2026-11-01,North,Notebook,3,4.50
+1002,2026-11-01, south ,Pen,10,1.20
+1003,2026-11-02,North,Laptop,1,"1,200.00"
+1004,2026-11-03,East,Notebook,2,
+1005,2026-11-03,West,  Stapler  ,1,7.99
+1006,2026-11-04,EAST,Pen,abc,1.20
+1007,2026-11-05,West,Notebook,5,4.50
+1008,2026-11-05,north,Desk lamp,2,24.99
+1009,2026-11-06,South,Laptop,1,"1,150.00"
+1010,2026-11-06,East,Pen,20,1.20

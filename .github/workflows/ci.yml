@@ -15,9 +15,8 @@ jobs:
   # Renaming it means the ruleset waits for a check that never comes: update both.
   lint-and-test:
     runs-on: ubuntu-latest   # a fresh Linux machine, so "it works on my laptop" isn't enough
-    defaults:
-      run:
-        working-directory: 10_unit_tests   # only exercise 10 has tests for now: update for new exercises
+    # One job, one step per check per exercise. Not a matrix: that would rename the check
+    # to "lint-and-test (...)" and the ruleset would wait for "lint-and-test" forever.
 
     # Two kinds of step:
     #   uses: a ready-made, reusable "action" someone published (owner/name@version),
@@ -35,13 +34,37 @@ jobs:
           python-version: "3.14"    # quoted, or YAML reads 3.10 as the number 3.1
 
       - name: Install dependencies
-        run: pip install -r requirements.txt   # only what's listed here gets installed
+        # -r once per exercise: only what's listed in these files gets installed.
+        run: pip install -r 10_unit_tests/requirements.txt -r 11_files_and_csv/requirements.txt
 
-      - name: Lint with ruff
-        run: ruff check .   # reads code for mistakes, e.g. F401 unused import, F821 undefined name
+      # Every check runs INSIDE its exercise folder, same as on my laptop. From the repo
+      # root, ruff can't see sales_report.py, treats it as an installed package and
+      # fails I001 (import order), and pytest can't import the exercise's code.
+      # Exercises 01-09 are left out: written before ruff, they'd turn CI red.
+      # New exercise = copy the three steps below and change the folder.
 
-      - name: Check formatting with ruff
+      # --- Exercise 10: unit tests ---
+      - name: Lint with ruff (exercise 10)
+        working-directory: 10_unit_tests
+        run: ruff check .   # e.g. F401 unused import, F821 undefined name
+
+      - name: Check formatting with ruff (exercise 10)
+        working-directory: 10_unit_tests
         run: ruff format --check .   # --check = report only; fix locally with: ruff format .
 
-      - name: Run tests with pytest
-        run: pytest tests -v   # last: fast checks first; -v = one line per test in the log
+      - name: Run tests (exercise 10)
+        working-directory: 10_unit_tests
+        run: pytest tests -v   # -v = one line per test in the log
+
+      # --- Exercise 11: files and CSV ---
+      - name: Lint with ruff (exercise 11)
+        working-directory: 11_files_and_csv
+        run: ruff check .
+
+      - name: Check formatting with ruff (exercise 11)
+        working-directory: 11_files_and_csv
+        run: ruff format --check .
+
+      - name: Run tests (exercise 11)
+        working-directory: 11_files_and_csv
+        run: pytest tests -v
